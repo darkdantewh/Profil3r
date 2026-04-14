@@ -12,6 +12,7 @@ class Core(object):
     from ._logo import print_logo
     from ._argparse import parse_arguments
     
+    from .services._cedula import lookup_cedula_ec
     from .services._social import facebook, twitter, instagram, tiktok, pinterest, linktree, myspace, flickr
     from .services._forum import zeroxzerozerosec, jeuxvideo, hackernews, crackedto, lesswrong
     from .services._programming import github, pastebin, replit
@@ -33,6 +34,8 @@ class Core(object):
         self.separators = []
         self.result = {}
         self.permutations_list = []
+        self.items = []
+        self.cedula_number = None
         self.modules = {
             # Emails
             "email":             {"method" : self.email },
