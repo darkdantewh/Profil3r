@@ -6,6 +6,10 @@ def run(self):
     # Get arguments from the command line
     self.parse_arguments()
 
+    # Si se provee cedula ecuatoriana, consultar el SRI primero
+    if self.cedula_number:
+        self.lookup_cedula_ec()
+
     self.menu()
     self.get_permutations()
 
